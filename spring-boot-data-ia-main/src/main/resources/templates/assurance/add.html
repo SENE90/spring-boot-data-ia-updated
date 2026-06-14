@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Nouvelle Assurance</title>
+    <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet">
+</head>
+<body>
+<div th:insert="~{fragments/navbar :: navbar}"></div>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Nouvelle Assurance</h4>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/assurance}" th:object="${assuranceForm}" method="post">
+                        <div class="mb-3">
+                            <label for="nom" class="form-label fw-bold">Nom du client</label>
+                            <input type="text" id="nom" th:field="*{nomClient}"
+                                   placeholder="Entrez le nom du client"
+                                   class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="numero" class="form-label fw-bold">Numéro</label>
+                            <input type="text" id="numero" th:field="*{numero}"
+                                   placeholder="Entrez le numéro d'assurance"
+                                   class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="montant" class="form-label fw-bold">Montant (FCFA)</label>
+                            <input type="number" id="montant" th:field="*{montant}"
+                                   placeholder="Entrez le montant"
+                                   class="form-control" step="0.01" min="0" required />
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> Enregistrer
+                            </button>
+                            <a th:href="@{/assurance}" class="btn btn-secondary">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
